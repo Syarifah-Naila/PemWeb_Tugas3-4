@@ -4,19 +4,22 @@ export default function ProductList({
   products,
   totalProducts,
   searchQuery,
+  displayMode = 'grid',
   onEdit,
   onDelete,
 }) {
   const trimmedQuery = searchQuery.trim();
+  const containerClass = displayMode === 'list' ? 'product-list' : 'product-grid';
 
   return (
     <section aria-label="Daftar produk">
       {products.length > 0 ? (
-        <div className="product-grid">
+        <div className={containerClass}>
           {products.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
+              displayMode={displayMode}
               onEdit={onEdit}
               onDelete={onDelete}
             />

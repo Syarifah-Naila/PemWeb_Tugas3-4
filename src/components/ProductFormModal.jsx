@@ -77,9 +77,15 @@ export default function ProductFormModal({
             placeholder="Contoh: Pulpen"
             value={name}
             onChange={handleNameChange}
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? 'product-name-error' : undefined}
             autoFocus
           />
-          {errors.name && <p className="form-error">{errors.name}</p>}
+          {errors.name && (
+            <p id="product-name-error" className="form-error" role="alert">
+              {errors.name}
+            </p>
+          )}
         </div>
 
         <div className="form-group">
@@ -95,11 +101,19 @@ export default function ProductFormModal({
             placeholder="Contoh: 5000"
             value={price}
             onChange={handlePriceChange}
+            aria-invalid={Boolean(errors.price)}
+            aria-describedby={
+              errors.price ? 'product-price-error' : 'product-price-helper'
+            }
           />
           {errors.price ? (
-            <p className="form-error">{errors.price}</p>
+            <p id="product-price-error" className="form-error" role="alert">
+              {errors.price}
+            </p>
           ) : (
-            <p className="form-helper">Harga harus lebih dari 0.</p>
+            <p id="product-price-helper" className="form-helper">
+              Harga harus lebih dari 0.
+            </p>
           )}
         </div>
 
